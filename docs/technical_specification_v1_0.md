@@ -238,18 +238,18 @@ Không tự ý tạo một class `Book` khác trong module của mình.
 
 | Nhóm | Bảng |
 |---|---|
-| Tài khoản | NguoiDung |
-| Kho sách | Sach, TheLoai, TacGia, Sach_TacGia, NXB |
-| Độc giả | DocGia, TheThuVien |
-| Mượn/Trả | PhieuMuon, ChiTietMuon |
-| Tiền phạt | PhieuPhat |
+| Tài khoản | NGUOIDUNG |
+| Kho sách | SACH, THELOAI, TACGIA, SACH_TACGIA, NXB |
+| Độc giả | DOCGIA, THETHUVIEN |
+| Mượn/Trả | PHIEUMUON, CHITIET_PHIEUMUON |
+| Tiền phạt | PHIEUPHAT |
 
 Các quy tắc thiết kế đã thống nhất:
 
-- Một cuốn sách có thể có nhiều tác giả → dùng bảng trung gian `Sach_TacGia(MaSach, MaTacGia)`.
-- Quản lý số lượng theo đầu sách bằng 2 cột `SoLuongTong` và `SoLuongCon` trong bảng `Sach` (không tạo bảng `CuonSach` cho từng bản sao vật lý).
-- Một phiếu mượn có thể có nhiều đầu sách qua bảng `ChiTietMuon`. Cột `TrangThai` và `NgayTraThucTe` đặt ở `ChiTietMuon` để hỗ trợ trả lẻ từng cuốn.
-- Tiền phạt lưu ở bảng `PhieuPhat` tham chiếu tới `ChiTietMuon` (hoặc lưu thuộc tính trên `ChiTietMuon`) để truy vết theo từng cuốn sách trả trễ/hư hỏng.
+- Một cuốn sách có thể có nhiều tác giả → dùng bảng trung gian `SACH_TACGIA(MaSach, MaTacGia)`.
+- Quản lý số lượng theo đầu sách bằng 2 cột `SoLuongTong` và `SoLuongCon` trong bảng `SACH` (không tạo bảng `CUONSACH` cho từng bản sao vật lý).
+- Một phiếu mượn có thể có nhiều đầu sách qua bảng `CHITIET_PHIEUMUON`. Cột `TrangThai` và `NgayTraThucTe` đặt ở `CHITIET_PHIEUMUON` để hỗ trợ trả lẻ từng cuốn.
+- Tiền phạt lưu ở bảng `PHIEUPHAT` tham chiếu tới `CHITIET_PHIEUMUON` (hoặc lưu thuộc tính trên `CHITIET_PHIEUMUON`) để truy vết theo từng cuốn sách trả trễ/hư hỏng.
 
 ## 7.3. DatabaseService
 
@@ -268,7 +268,7 @@ Ví dụ cách gọi SQL an toàn:
 ```csharp
 string query = """
     SELECT *
-    FROM Sach
+    FROM SACH
     WHERE MaSach = @BookId
     """;
 
@@ -281,7 +281,7 @@ var parameters = new[]
 Không viết:
 
 ```csharp
-string query = "SELECT * FROM Sach WHERE MaSach = "
+string query = "SELECT * FROM SACH WHERE MaSach = "
                + bookId;
 ```
 
