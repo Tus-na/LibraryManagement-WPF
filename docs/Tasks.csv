@@ -1,0 +1,33 @@
+,,,,,,,
+,DANH SÁCH TASK TỔNG HỢP - ĐỒ ÁN HỆ THỐNG QUẢN LÝ THƯ VIỆN (LTTQ),,,,,,
+,"Tổng hợp tự động từ các tab Tuần 1, Tuần 2, Tuần 3 | Cập nhật trạng thái tại các tab tuần để đồng bộ trực tiếp",,,,,,
+,,,,,,,
+,TỔNG SỐ TASK,,HOÀN THÀNH,ĐANG THỰC HIỆN,CHỜ DUYỆT,CHƯA BẮT ĐẦU,% HOÀN THÀNH
+,24,,0,0,0,24,"0,0%"
+,,,,,,,
+,,,,,,,
+,Tuần,Mã,Module,Công việc & Mô tả ngắn,Phụ trách,Ngày thực hiện,Trạng thái
+,Tuần 1,T01,Kiến trúc & Git,"Khởi tạo Solution WPF (.NET 8), Gitflow & cấu trúc MVVM (BaseViewModel, RelayCommand)",Tú,Ngày 1,Chưa bắt đầu
+,Tuần 1,T02,Khung & UI Kit,Thiết kế ResourceDictionary (Styles.xaml) & khung MainWindow (Sidebar điều hướng),Tú,Ngày 2,Chưa bắt đầu
+,Tuần 1,T03,Cơ sở dữ liệu,Thiết kế ERD & viết Script SQL Server tạo đầy đủ các bảng & khóa ngoại,Bôn,Ngày 1-2,Chưa bắt đầu
+,Tuần 1,T05,Core Backend,"DatabaseService (ADO.NET, SQL Parameters, ExecuteTransaction) & SeedData.sql mẫu; thống nhất interface gọi DB chung",Huy,Ngày 2,Chưa bắt đầu
+,Tuần 1,T09,Xác thực,Xây dựng màn hình Đăng nhập (LoginView) & chức năng Đổi mật khẩu,Tú,Ngày 3-4,Chưa bắt đầu
+,Tuần 1,T10,Tài khoản,CRUD Tài khoản nhân viên & Phân quyền hiển thị Admin / Thủ thư,Tú,Ngày 5-6,Chưa bắt đầu
+,Tuần 1,T11-12,Kho sách,"Thiết kế UI & CRUD Danh mục (Thể loại, Tác giả, NXB) + Đầu sách & Ảnh bìa",Bôn,Ngày 3-6,Chưa bắt đầu
+,Tuần 1,T13-14,Độc giả & Thẻ,"Thiết kế UI & CRUD Hồ sơ Độc giả + Cấp mới, gia hạn, khóa Thẻ thư viện",Huy,Ngày 3-6,Chưa bắt đầu
+,Tuần 2,T07-08,UI Mượn & Dashboard,Hoàn thiện giao diện XAML Mượn/Trả sách & Dashboard tổng quan,Hoàng,Ngày 2-6 (hoàn thiện kết nối),Chưa bắt đầu
+,Tuần 2,T15,Kho sách,"Tìm kiếm đa tiêu chí (tên, mã, tác giả, thể loại) & Lọc trạng thái tồn kho",Bôn,Ngày 8-9,Chưa bắt đầu
+,Tuần 2,T16,Độc giả,Viết hàm CheckBorrowEligibility & GetBorrowHistory trong ReaderService để Hoàng gọi dùng chung,Huy,Ngày 8-9,Chưa bắt đầu
+,Tuần 2,T17a,Mượn/Trả,"Lập Phiếu mượn sách (chọn độc giả, chọn nhiều sách vào giỏ mượn)",Hoàng,Ngày 8-9,Chưa bắt đầu
+,Tuần 2,T17b,Mượn/Trả,Trừ tồn kho tự động dùng hàm ExecuteTransaction (Tú chuẩn bị khung & review nghiệp vụ),Hoàng,Ngày 10,Chưa bắt đầu
+,Tuần 2,T18a,Mượn/Trả,Xử lý Trả sách (cập nhật ngày trả thực tế & cộng lại số lượng tồn kho),Hoàng,Ngày 11,Chưa bắt đầu
+,Tuần 2,T18b,Mượn/Trả,"Tính tiền phạt tự động (trễ hạn theo số ngày quá hạn, hư hỏng/mất sách)",Hoàng,Ngày 12,Chưa bắt đầu
+,Tuần 2,T19,Thống kê,"Xây dựng Dashboard thống kê (tổng sách, độc giả, đang mượn, danh sách trễ hạn)",Hoàng,Ngày 13-14,Chưa bắt đầu
+,Tuần 3,T23,Tích hợp,Merge toàn bộ các nhánh feature vào dev & xử lý xung đột code,Tú,Ngày 15,Chưa bắt đầu
+,Tuần 3,T24a,Kiểm thử,Kiểm thử tích hợp liên module (luồng 8 bước) & sửa lỗi SQL / Data Binding,Huy,Ngày 16,Chưa bắt đầu
+,Tuần 3,T20,Chất lượng,Hoàn thiện Validation toàn hệ thống & chặn các trường hợp ngoại lệ,Huy,Ngày 17,Chưa bắt đầu
+,Tuần 3,T22,UI/UX,"Tinh chỉnh đồng bộ giao diện (Styles, DataGrid, thông báo) toàn ứng dụng",Bôn,Ngày 17,Chưa bắt đầu
+,Tuần 3,T21,Báo cáo,[Optional] Xuất Phiếu mượn PDF hoặc Thống kê Excel (chỉ triển khai nếu chức năng cốt lõi đã ổn định sau Ngày 17),Bôn,Ngày 18,Chưa bắt đầu
+,Tuần 3,T25,Tài liệu,"Viết Báo cáo đồ án, vẽ sơ đồ ERD & sơ đồ kiến trúc lớp MVVM",Huy,Ngày 19,Chưa bắt đầu
+,Tuần 3,T26a,Bảo vệ,"Chuẩn bị Slide thuyết trình, bộ dữ liệu demo & kiểm tra đóng gói cài đặt",Bôn,Ngày 20,Chưa bắt đầu
+,Tuần 3,T26b,Bảo vệ,Tổng duyệt Demo toàn nhóm & phân chia phần trình bày kỹ thuật từng thành viên,Tú,Ngày 21,Chưa bắt đầu
