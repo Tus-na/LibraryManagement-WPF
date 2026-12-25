@@ -2,7 +2,7 @@
 ## Library Management System — Hệ thống Quản lý Thư viện
 
 **Môn học:** Lập trình trực quan  
-**Công nghệ:** C#, WPF (.NET 8), XAML, MVVM, SQL Server  
+**Công nghệ:** C#, WPF (.NET 10), XAML, MVVM, SQL Server  
 **Database library:** Microsoft.Data.SqlClient  
 **Quản lý mã nguồn:** Git / GitHub  
 **Thời gian thực hiện:** 3 tuần (21 ngày)  
@@ -29,7 +29,7 @@ Mục tiêu:
 | Thành phần | Công nghệ |
 |---|---|
 | Ngôn ngữ | C# |
-| Framework | .NET 8 |
+| Framework | .NET 10 (`net10.0-windows`) |
 | Desktop UI | WPF |
 | Giao diện | XAML |
 | Kiến trúc | MVVM |
@@ -188,38 +188,43 @@ Quy tắc bổ sung:
 
 # 6. Quy ước Model
 
-Các module phải sử dụng chung Model.
+Các module phải sử dụng chung Model. Thuộc tính trong Model dùng **tiếng Việt không dấu PascalCase** khớp trực tiếp với tên cột trong SQL Server (như `Employee.cs`).
 
 Ví dụ:
 
 ```csharp
 public class Book
 {
-    public int BookId { get; set; }
-    public string BookName { get; set; }
-    public string ISBN { get; set; }
-    public int CategoryId { get; set; }
-    public int PublisherId { get; set; }
-    public int TotalQuantity { get; set; }
-    public int AvailableQuantity { get; set; }
+    public int MaSach { get; set; }
+    public string? ISBN { get; set; }
+    public string TenSach { get; set; } = string.Empty;
+    public int? NamXuatBan { get; set; }
+    public decimal GiaBia { get; set; }
+    public int SoLuongTong { get; set; }
+    public int SoLuongCon { get; set; }
+    public string? ViTriKe { get; set; }
+    public string? HinhAnh { get; set; }
+    public int MaTheLoai { get; set; }
+    public int MaNXB { get; set; }
 }
 ```
 
 Các Model dự kiến:
 
-| Model | Module |
-|---|---|
-| Book | Kho sách |
-| Category | Danh mục |
-| Author | Danh mục |
-| Publisher | Danh mục |
-| Reader | Độc giả |
-| LibraryCard | Thẻ thư viện |
-| Employee | Tài khoản nhân viên |
-| Loan | Mượn/Trả |
-| LoanDetail | Chi tiết phiếu mượn |
+| Model | Module | Bảng SQL |
+|---|---|---|
+| Employee | Tài khoản nhân viên | `NGUOIDUNG` |
+| Book | Kho sách | `SACH` |
+| Category | Danh mục | `THELOAI` |
+| Author | Danh mục | `TACGIA` |
+| Publisher | Danh mục | `NXB` |
+| Reader | Độc giả | `DOCGIA` |
+| LibraryCard | Thẻ thư viện | `THETHUVIEN` |
+| Loan | Mượn/Trả | `PHIEUMUON` |
+| LoanDetail | Chi tiết phiếu mượn | `CHITIET_PHIEUMUON` |
+| Fine | Tiền phạt | `PHIEUPHAT` |
 
-Đây là Model đề xuất ban đầu. Tên thuộc tính và kiểu dữ liệu cuối cùng phải khớp với database schema đã được cả nhóm duyệt.
+Tên thuộc tính và kiểu dữ liệu phải khớp với database schema `LibraryManagementDB` đã được cả nhóm duyệt.
 
 Không tự ý tạo một class `Book` khác trong module của mình.
 
@@ -234,22 +239,25 @@ Không tự ý tạo một class `Book` khác trong module của mình.
 - Dữ liệu nhập từ người dùng phải được truyền bằng SQL Parameters.
 - Không nối chuỗi dữ liệu người dùng trực tiếp vào câu SQL.
 
-## 7.2. Các nhóm bảng dự kiến
+## 7.2. Schema chính thức (`LibraryManagementDB`)
 
 | Nhóm | Bảng |
 |---|---|
-| Tài khoản | NGUOIDUNG |
-| Kho sách | SACH, THELOAI, TACGIA, SACH_TACGIA, NXB |
-| Độc giả | DOCGIA, THETHUVIEN |
-| Mượn/Trả | PHIEUMUON, CHITIET_PHIEUMUON |
-| Tiền phạt | PHIEUPHAT |
+| Tài khoản | `NGUOIDUNG` |
+| Kho sách | `SACH`, `THELOAI`, `TACGIA`, `SACH_TACGIA`, `NXB` |
+| Độc giả | `DOCGIA`, `THETHUVIEN` |
+| Mượn/Trả | `PHIEUMUON`, `CHITIET_PHIEUMUON` |
+| Tiền phạt | `PHIEUPHAT` |
 
 Các quy tắc thiết kế đã thống nhất:
 
 - Một cuốn sách có thể có nhiều tác giả → dùng bảng trung gian `SACH_TACGIA(MaSach, MaTacGia)`.
 - Quản lý số lượng theo đầu sách bằng 2 cột `SoLuongTong` và `SoLuongCon` trong bảng `SACH` (không tạo bảng `CUONSACH` cho từng bản sao vật lý).
-- Một phiếu mượn có thể có nhiều đầu sách qua bảng `CHITIET_PHIEUMUON`. Cột `TrangThai` và `NgayTraThucTe` đặt ở `CHITIET_PHIEUMUON` để hỗ trợ trả lẻ từng cuốn.
-- Tiền phạt lưu ở bảng `PHIEUPHAT` tham chiếu tới `CHITIET_PHIEUMUON` (hoặc lưu thuộc tính trên `CHITIET_PHIEUMUON`) để truy vết theo từng cuốn sách trả trễ/hư hỏng.
+- Một phiếu mượn có thể có nhiều đầu sách qua bảng `CHITIET_PHIEUMUON(MaPhieuMuon, MaSach)` (khóa chính ghép). Cột `TrangThai` (`DangMuon`, `DaTra`, `HuHong`, `Mat`) và `NgayTraThucTe` đặt ở `CHITIET_PHIEUMUON` để hỗ trợ trả lẻ từng cuốn.
+- Tiền phạt lưu ở bảng `PHIEUPHAT` với khóa ngoại ghép `(MaPhieuMuon, MaSach)` tham chiếu tới `CHITIET_PHIEUMUON` để truy vết theo từng cuốn sách trả trễ (`TraTre`), hư hỏng (`HuHong`) hoặc mất (`MatSach`).
+- Vai trò tài khoản `NGUOIDUNG.VaiTro`: `Admin`, `ThuThu`.
+- Trạng thái thẻ thư viện `THETHUVIEN.TrangThai`: `HoatDong`, `Khoa`, `HetHan`.
+- Trạng thái phiếu mượn `PHIEUMUON.TrangThai`: `DangMuon`, `DaTra`, `QuaHan`.
 
 ## 7.3. DatabaseService
 
@@ -300,47 +308,47 @@ Tương tự, khi trả sách cần thống nhất cách cập nhật trạng th
 
 # 8. Quy ước Service và giao tiếp giữa các module
 
-Mỗi module chịu trách nhiệm cung cấp các thao tác dữ liệu cần thiết.
+Tất cả Service tuân theo cùng một cấu trúc (lấy theo `AuthService.cs`):
 
-Ví dụ:
+1. **Khởi tạo:** Nhận `DatabaseService` qua constructor (`public XxxService(DatabaseService dbService)`). Không tự `new DatabaseService()` hay mở `SqlConnection` trực tiếp.
+2. **Interface:** Không bắt buộc tách `IXxxService` trong phạm vi 3 tuần (chỉ tách khi thực sự cần).
+3. **Method bất đồng bộ (`*Async`) và kiểu trả về chuẩn:**
+   - Lấy danh sách: `Task<List<T>>` (không có dữ liệu trả list rỗng).
+   - Lấy 1 bản ghi / đăng nhập: `Task<T?>` (không tìm thấy trả `null`).
+   - Thêm / Sửa / Xóa / Nghiệp vụ có validate: `Task<(bool Success, string Message)>`.
+4. **Cách viết SQL & mapping:**
+   - Viết SQL bằng raw string literal (`"""..."""`) và luôn truyền tham số qua `SqlParameter[]`.
+   - Tách hàm `private static Model MapRowToModel(DataRow row)` để tái sử dụng giữa các hàm truy vấn.
+   - Nghiệp vụ tác động nhiều bảng (lập phiếu mượn, trả sách, trừ/cộng kho) bắt buộc dùng `DatabaseService.ExecuteTransactionAsync`.
+5. **Xử lý lỗi:** Không nuốt lỗi im lặng. Lỗi nghiệp vụ/validation trả `(false, "Thông báo rõ ràng")`; lỗi SQL/hệ thống để exception nổi lên hoặc bắt tại ViewModel để hiển thị thông báo.
+
+Ví dụ mẫu:
 
 ```csharp
 public class BookService
 {
-    public Task<List<Book>> GetAllBooksAsync()
+    private readonly DatabaseService _dbService;
+
+    public BookService(DatabaseService dbService)
     {
-        // TODO
+        _dbService = dbService;
     }
 
-    public Task<Book> GetBookByIdAsync(int id)
-    {
-        // TODO
-    }
+    public async Task<List<Book>> GetAllBooksAsync() { /* ... */ }
+    public async Task<Book?> GetBookByIdAsync(int maSach) { /* ... */ }
+    public async Task<(bool Success, string Message)> AddBookAsync(Book book) { /* ... */ }
+    public async Task<(bool Success, string Message)> UpdateBookAsync(Book book) { /* ... */ }
+    public async Task<(bool Success, string Message)> DeleteBookAsync(int maSach) { /* ... */ }
 
-    public Task AddBookAsync(Book book)
-    {
-        // TODO
-    }
-
-    public Task UpdateBookAsync(Book book)
-    {
-        // TODO
-    }
-
-    public Task DeleteBookAsync(int id)
-    {
-        // TODO
-    }
+    private static Book MapRowToModel(DataRow row) { /* ... */ }
 }
 ```
-
-Đây là ví dụ minh họa hợp đồng phương thức; nhóm cần thống nhất kiểu trả về và xử lý lỗi trước khi triển khai thật.
 
 **Nguyên tắc giao tiếp:**
 
 - Không truy cập trực tiếp ViewModel của module khác.
 - Không gọi SQL trực tiếp từ module khác.
-- Khi cần dữ liệu, gọi Service hoặc phương thức nghiệp vụ đã thống nhất.
+- Khi cần dữ liệu của module khác, gọi Service hoặc phương thức nghiệp vụ đã thống nhất.
 - Không thay đổi chữ ký phương thức chung mà không thông báo cho thành viên liên quan.
 
 # 9. Quy ước Git / GitHub
